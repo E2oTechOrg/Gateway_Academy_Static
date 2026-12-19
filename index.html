@@ -7,8 +7,8 @@
 	<!-- Tailwind -->
 	<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
 	<!-- Alpine -->
-	<script type="module" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script>
-	<script nomodule src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine-ie11.min.js" defer></script>
+	<!-- <script type="module" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script> -->
+	<!-- <script nomodule src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine-ie11.min.js" defer></script> -->
 	<!-- AOS -->
 	<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
 	<!-- Custom style -->
@@ -3549,6 +3549,7 @@ BOTTOM BANNER
 
 	<!-- AOS init -->
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 	<script>
 		const slider = document.getElementById("blogSlider");
 const cards = document.querySelectorAll(".blog-card");
@@ -3573,34 +3574,24 @@ function slide() {
     slider.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
 }
 
-next.onclick = function () {
-
+function goNext() {
     const maxSlides = cards.length - visibleCards();
-
     currentSlide++;
-
-    if (currentSlide > maxSlides)
-        currentSlide = 0;
-
+    if (currentSlide > maxSlides) currentSlide = 0;
     slide();
 }
 
-prev.onclick = function () {
-
+function goPrev() {
     const maxSlides = cards.length - visibleCards();
-
     currentSlide--;
-
-    if (currentSlide < 0)
-        currentSlide = maxSlides;
-
+    if (currentSlide < 0) currentSlide = maxSlides;
     slide();
 }
 
-setInterval(() => {
-    next.click();
-}, 4000);
+next.onclick = goNext;
+prev.onclick = goPrev;
 
+setInterval(goNext, 4000);   // no more fake clicks
 window.addEventListener("resize", slide);
 	</script>
 

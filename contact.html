@@ -224,29 +224,49 @@ Office Hours
 
 <div class="bg-white rounded-3xl shadow-xl p-8">
 
-<form id="whatsappForm" class="space-y-5">
+<form id="whatsappForm" class="space-y-5" novalidate>
 
-    <input type="text" id="wa-name" placeholder="Full Name" required
-        class="w-full border rounded-xl p-4">
+    <div>
+        <input type="text" id="wa-name" placeholder="Full Name" maxlength="60"
+            autocomplete="name"
+            class="w-full border rounded-xl p-4 focus:outline-none focus:border-yellow-500">
+        <p class="wa-error text-red-500 text-sm mt-1 hidden" data-for="wa-name"></p>
+    </div>
 
-    <input type="tel" id="wa-mobile" placeholder="Mobile Number" required
-        pattern="[0-9+\s\-]{10,15}"
-        class="w-full border rounded-xl p-4">
+    <div>
+        <input type="tel" id="wa-mobile" placeholder="Mobile Number" maxlength="15"
+            inputmode="numeric" autocomplete="tel"
+            class="w-full border rounded-xl p-4 focus:outline-none focus:border-yellow-500">
+        <p class="wa-error text-red-500 text-sm mt-1 hidden" data-for="wa-mobile"></p>
+    </div>
 
-    <input type="email" id="wa-email" placeholder="Email Address"
-        class="w-full border rounded-xl p-4">
+    <div>
+        <input type="email" id="wa-email" placeholder="Email Address (optional)" maxlength="100"
+            autocomplete="email"
+            class="w-full border rounded-xl p-4 focus:outline-none focus:border-yellow-500">
+        <p class="wa-error text-red-500 text-sm mt-1 hidden" data-for="wa-email"></p>
+    </div>
 
-    <select id="wa-course" required class="w-full border rounded-xl p-4">
-        <option value="">Select Course</option>
-        <option>TNPSC</option>
-        <option>TNEB</option>
-        <option>TRB</option>
-        <option>TET</option>
-        <option>Polytechnic Lecturer</option>
-    </select>
+    <div>
+        <select id="wa-course" class="w-full border rounded-xl p-4 focus:outline-none focus:border-yellow-500">
+            <option value="">Select Course</option>
+            <option>TNPSC</option>
+            <option>TNEB</option>
+            <option>TRB</option>
+            <option>TET</option>
+            <option>Polytechnic Lecturer</option>
+        </select>
+        <p class="wa-error text-red-500 text-sm mt-1 hidden" data-for="wa-course"></p>
+    </div>
 
-    <textarea id="wa-message" rows="5" placeholder="Message"
-        class="w-full border rounded-xl p-4"></textarea>
+    <div>
+        <textarea id="wa-message" rows="5" placeholder="Message (optional)" maxlength="500"
+            class="w-full border rounded-xl p-4 focus:outline-none focus:border-yellow-500"></textarea>
+        <div class="flex justify-between mt-1">
+            <p class="wa-error text-red-500 text-sm hidden" data-for="wa-message"></p>
+            <span id="wa-count" class="text-gray-400 text-sm ml-auto">0 / 500</span>
+        </div>
+    </div>
 
     <button type="submit"
         class="w-full bg-yellow-500 hover:bg-yellow-600 text-white py-4 rounded-xl font-semibold">
@@ -454,27 +474,141 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const WHATSAPP_NUMBER = "919994715354";
 
+    const $ = (id) => document.getElementById(id);
+    const fields = {
+        name:    $("wa-name"),
+        mobile:  $("wa-mobile"),
+        email:   $("wa-email"),
+        course:  $("wa-course"),
+        message: $("wa-message"),
+    };
+    const preset = new URLSearchParams(location.search).get("course");
+if (preset) {
+    const match = [...fields.course.options].find(o => o.text === preset);
+    if (match) fields.course.value = match.value || match.text;
+}
+
+    // Clean a mobile number: remove spaces/dashes, drop +91 / 91 / 0 prefix
+    function normalizeMobile(value) {
+        let v = value.replace(/[\s\-()]/g, "");
+        if (v.startsWith("+91")) v = v.slice(3);
+        else if (v.startsWith("91") && v.length === 12) v = v.slice(2);
+        else if (v.startsWith("0") && v.length === 11) v = v.slice(1);
+        return v;
+    }
+
+    // Each validator returns an error message, or "" if valid
+    const validators = {
+        name(v) {
+            v = v.trim();
+            if (!v) return "Please enter your full name.";
+            if (v.length < 3) return "Name must be at least 3 characters.";
+            if (!/^[A-Za-z][A-Za-z\s.'-]*$/.test(v))
+                return "Name can contain only letters, spaces and . ' -";
+            return "";
+        },
+        mobile(v) {
+            v = v.trim();
+            if (!v) return "Please enter your mobile number.";
+            if (/[^0-9+\s\-()]/.test(v)) return "Mobile number can contain only digits.";
+            if (!/^[6-9]\d{9}$/.test(normalizeMobile(v)))
+                return "Enter a valid 10-digit Indian mobile number.";
+            return "";
+        },
+        email(v) {
+            v = v.trim();
+            if (!v) return ""; // optional
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))
+                return "Enter a valid email address.";
+            return "";
+        },
+        course(v) {
+            return v ? "" : "Please select a course.";
+        },
+        message(v) {
+            return v.trim().length > 500 ? "Message must be under 500 characters." : "";
+        },
+    };
+
+    function showError(key, msg) {
+        const input = fields[key];
+        const errEl = form.querySelector(`.wa-error[data-for="${input.id}"]`);
+        errEl.textContent = msg;
+        errEl.classList.toggle("hidden", !msg);
+        input.classList.toggle("border-red-500", !!msg);
+        input.setAttribute("aria-invalid", msg ? "true" : "false");
+    }
+
+    function validateField(key) {
+        const msg = validators[key](fields[key].value);
+        showError(key, msg);
+        return !msg;
+    }
+
+    // Live validation: on blur first, then while typing once touched
+    Object.keys(fields).forEach((key) => {
+        const el = fields[key];
+        el.addEventListener("blur", () => {
+            el.dataset.touched = "1";
+            validateField(key);
+        });
+        el.addEventListener("input", () => {
+            if (el.dataset.touched) validateField(key);
+        });
+        el.addEventListener("change", () => validateField(key));
+    });
+
+    // Restrict mobile field to phone characters
+    fields.mobile.addEventListener("input", () => {
+        fields.mobile.value = fields.mobile.value.replace(/[^0-9+\s\-]/g, "");
+    });
+
+    // Character counter
+    fields.message.addEventListener("input", () => {
+        $("wa-count").textContent = `${fields.message.value.length} / 500`;
+    });
+
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
-        const name = document.getElementById("wa-name").value.trim();
-        const mobile = document.getElementById("wa-mobile").value.trim();
-        const email = document.getElementById("wa-email").value.trim();
-        const course = document.getElementById("wa-course").value;
-        const message = document.getElementById("wa-message").value.trim();
+        let firstInvalid = null;
+        Object.keys(fields).forEach((key) => {
+            fields[key].dataset.touched = "1";
+            if (!validateField(key) && !firstInvalid) firstInvalid = fields[key];
+        });
+
+        if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+        }
+
+        const name    = fields.name.value.trim();
+        const mobile  = normalizeMobile(fields.mobile.value);
+        const email   = fields.email.value.trim();
+        const course  = fields.course.value;
+        const message = fields.message.value.trim();
 
         const text =
 `*New Enquiry - Gateway Engineers Academy*
 
 *Name:* ${name}
-*Mobile:* ${mobile}
+*Mobile:* +91 ${mobile}
 *Email:* ${email || "-"}
 *Course:* ${course}
 *Message:* ${message || "-"}`;
 
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-        window.open(url, "_blank");
+        window.open(
+            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+            "_blank"
+        );
+
         form.reset();
+        Object.values(fields).forEach((el) => {
+            delete el.dataset.touched;
+            el.classList.remove("border-red-500");
+        });
+        form.querySelectorAll(".wa-error").forEach((p) => p.classList.add("hidden"));
+        $("wa-count").textContent = "0 / 500";
     });
 });
 </script>
