@@ -84,12 +84,9 @@ Students Tested
 
 </div>
 
-<a href="#"
-
-class="inline-flex mt-10 bg-yellow-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-yellow-600">
-
-Join Test Batch →
-
+<a href="contact.html"
+   class="inline-flex mt-10 bg-yellow-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-yellow-600">
+    Join Test Batch →
 </a>
 
 </div>
@@ -456,10 +453,9 @@ Practice weak areas and achieve higher scores.
                     Well-organized chapter-wise notes for quick revision and concept clarity.
                 </p>
 
-                <a href="#"
-                   class="inline-block mt-6 text-yellow-500 font-semibold hover:text-yellow-600">
-                    View Notes →
-                </a>
+                <a href="#sample-materials" class="inline-block mt-6 text-yellow-500 font-semibold hover:text-yellow-600">
+    View Notes →
+</a>
 
             </div>
 
@@ -478,10 +474,9 @@ Practice weak areas and achieve higher scores.
                     Practice with previous year question papers to understand exam patterns.
                 </p>
 
-                <a href="#"
-                   class="inline-block mt-6 text-blue-600 font-semibold hover:text-blue-700">
-                    View Papers →
-                </a>
+                <a href="#sample-materials" class="inline-block mt-6 text-blue-600 font-semibold hover:text-blue-700">
+    View Papers →
+</a>
 
             </div>
 
@@ -500,10 +495,9 @@ Practice weak areas and achieve higher scores.
                     Test your knowledge with online and offline mock examinations.
                 </p>
 
-                <a href="#"
-                   class="inline-block mt-6 text-green-600 font-semibold hover:text-green-700">
-                    Start Practice →
-                </a>
+                <a href="#sample-materials" class="inline-block mt-6 text-green-600 font-semibold hover:text-green-700">
+    Start Practice →
+</a>
 
             </div>
 
@@ -522,10 +516,9 @@ Practice weak areas and achieve higher scores.
                     Thousands of important questions with detailed explanations and answers.
                 </p>
 
-                <a href="#"
-                   class="inline-block mt-6 text-red-500 font-semibold hover:text-red-600">
-                    Explore →
-                </a>
+                <a href="#sample-materials" class="inline-block mt-6 text-red-500 font-semibold hover:text-red-600">
+    Explore →
+</a>
 
             </div>
 
@@ -562,7 +555,7 @@ Practice weak areas and achieve higher scores.
     </div>
 
 </section>
-<section class="py-20 bg-white">
+<section id="sample-materials" class="py-20 bg-white" style="scroll-margin-top:140px;">
 
 <div class="max-w-7xl mx-auto px-6">
 
@@ -587,306 +580,155 @@ Practice weak areas and achieve higher scores.
 
         <div>
 
-            <select
-                id="materialFilter"
-                class="w-full border rounded-xl px-5 py-4 focus:ring-2 focus:ring-yellow-400 outline-none">
+           <div class="relative" id="catDropdown">
 
-                <option value="all">All Categories</option>
+    <!-- keeps your existing filter script working -->
+    <input type="hidden" id="materialFilter" value="all">
 
-                <option value="tneb">TNEB</option>
+    <button type="button" id="catBtn"
+        class="w-full flex items-center justify-between bg-white border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-yellow-400">
+        <span id="catLabel">All Categories</span>
+        <svg id="catArrow" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+             style="transition:transform .2s">
+            <path d="M4 7l5 5 5-5"/>
+        </svg>
+    </button>
 
-                <option value="tnpsc">TNPSC</option>
+    <ul id="catMenu"
+        class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border py-2 z-30">
+        <li><button type="button" data-value="all"   class="cat-option">All Categories</button></li>
+        <li><button type="button" data-value="field" class="cat-option">Field Assistant</button></li>
+        <li><button type="button" data-value="ta"    class="cat-option">Technical Assistant</button></li>
+        <li><button type="button" data-value="ae"    class="cat-option">Assistant Engineer (EEE)</button></li>
+        <li><button type="button" data-value="mech"  class="cat-option">AE Mechanical</button></li>
+    </ul>
 
-                <option value="trb">TRB</option>
-
-                <option value="tet">TET</option>
-
-                <option value="railway">Railway</option>
-
-                <option value="bank">Banking</option>
-
-                <option value="aptitude">Aptitude</option>
-
-            </select>
+</div>
 
         </div>
 
     </div>
 
     <!-- Materials -->
+<div id="materialsGrid" class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
 
-    <div
-        id="materialsGrid"
-        class="grid md:grid-cols-2 xl:grid-cols-3 gap-8">
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="tneb"
-             data-title="TNEB AE Notes">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        TNEB
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        TNEB AE Notes
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        Assistant Engineer complete classroom notes with formulas.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    📘
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between items-center">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 12 MB
-                </span>
-
-                <a href="#"
-                   class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded-full">
-
-                    Download
-
-                </a>
-
-            </div>
-
+    <!-- Field Assistant -->
+    <div class="material-card border rounded-2xl overflow-hidden hover:shadow-xl transition flex flex-col"
+         data-category="field" data-title="TNEB Field Assistant Book">
+        <div class="bg-gray-50 p-4">
+            <img src="img/materials/TNEB Field Assistant Exam Guide Poster.png" alt="TNEB Field Assistant Exam Guide"
+                 class="w-full h-72 object-contain">
         </div>
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="tnpsc"
-             data-title="TNPSC Group 2 Notes">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        TNPSC
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        Group II Notes
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        Complete TNPSC Group II study materials.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    📗
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between items-center">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 18 MB
-                </span>
-
-                <a href="#" class="bg-yellow-500 text-white px-5 py-2 rounded-full">
-                    Download
+        <div class="p-6 flex flex-col flex-1">
+            <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-xs font-semibold w-max">
+                TNEB
+            </span>
+            <h3 class="text-xl font-bold mt-4">Field Assistant</h3>
+            <p class="text-gray-500 mt-3 flex-1">
+                TNEB Field Assistant exam guide with topic-wise practice questions.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <a href="img/materials/field assistant book.pdf" target="_blank" download
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Sample PDF
                 </a>
-
-            </div>
-
-        </div>
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="trb"
-             data-title="TRB Notes">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        TRB
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        Polytechnic Lecturer
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        TRB Engineering study notes.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    📙
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 20 MB
-                </span>
-
-                <a href="#" class="bg-yellow-500 text-white px-5 py-2 rounded-full">
-                    Download
+                <a href="https://wa.me/919994715354?text=Hi%2C%20I%20want%20the%20TNEB%20Field%20Assistant%20book"
+                   target="_blank"
+                   class="border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Enquire
                 </a>
-
             </div>
-
         </div>
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="tet"
-             data-title="TET Materials">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        TET
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        TET Preparation
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        Child psychology, pedagogy and model questions.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    📕
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 8 MB
-                </span>
-
-                <a href="#" class="bg-yellow-500 text-white px-5 py-2 rounded-full">
-                    Download
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="railway"
-             data-title="RRB JE Materials">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        Railway
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        RRB JE Notes
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        Railway Junior Engineer preparation materials.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    🚆
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 14 MB
-                </span>
-
-                <a href="#" class="bg-yellow-500 text-white px-5 py-2 rounded-full">
-                    Download
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- CARD -->
-
-        <div class="material-card border rounded-2xl p-6 hover:shadow-xl transition"
-             data-category="aptitude"
-             data-title="Aptitude Book">
-
-            <div class="flex justify-between">
-
-                <div>
-
-                    <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs font-semibold">
-                        Aptitude
-                    </span>
-
-                    <h3 class="text-xl font-bold mt-4">
-                        Quantitative Aptitude
-                    </h3>
-
-                    <p class="text-gray-500 mt-3">
-                        Shortcuts, tricks and solved problems.
-                    </p>
-
-                </div>
-
-                <div class="text-4xl">
-                    📒
-                </div>
-
-            </div>
-
-            <div class="mt-6 flex justify-between">
-
-                <span class="text-sm text-gray-400">
-                    PDF • 10 MB
-                </span>
-
-                <a href="#" class="bg-yellow-500 text-white px-5 py-2 rounded-full">
-                    Download
-                </a>
-
-            </div>
-
-        </div>
-
     </div>
+
+    <!-- Assistant Engineer (EEE) -->
+    <div class="material-card border rounded-2xl overflow-hidden hover:shadow-xl transition flex flex-col"
+         data-category="ae" data-title="TNEB Assistant Engineer EEE Book">
+        <div class="bg-gray-50 p-4">
+            <img src="img/materials/Gateway Academy Syllabus Stamp Promotion.png" alt="TNEB Assistant Engineer EEE Book"
+                 class="w-full h-72 object-contain">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+            <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-xs font-semibold w-max">
+                TNEB / TNPSC
+            </span>
+            <h3 class="text-xl font-bold mt-4">Assistant Engineer (EEE)</h3>
+            <p class="text-gray-500 mt-3 flex-1">
+                Complete AE EEE syllabus-based book with formulas and model questions.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <a href="img/materials/TNEB AE EEE sample pages.pdf" target="_blank" download
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Sample PDF
+                </a>
+                <a href="https://wa.me/919994715354?text=Hi%2C%20I%20want%20the%20TNEB%20AE%20EEE%20book"
+                   target="_blank"
+                   class="border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Enquire
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Assistant -->
+    <div class="material-card border rounded-2xl overflow-hidden hover:shadow-xl transition flex flex-col"
+         data-category="ta" data-title="TNEB Technical Assistant Book">
+        <div class="bg-gray-50 p-4">
+            <img src="img/materials/Limited Stock Technical Assistant Book.png" alt="TNEB Technical Assistant Book"
+                 class="w-full h-72 object-contain">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+            <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-xs font-semibold w-max">
+                TNEB
+            </span>
+            <h3 class="text-xl font-bold mt-4">Technical Assistant</h3>
+            <p class="text-gray-500 mt-3 flex-1">
+                TNEB Technical Assistant book for Diploma and BE candidates.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <a href="img/materials/Technical Assistant Sample.pdf" target="_blank" download
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Sample PDF
+                </a>
+                <a href="https://wa.me/919994715354?text=Hi%2C%20I%20want%20the%20TNEB%20Technical%20Assistant%20book"
+                   target="_blank"
+                   class="border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Enquire
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AE Mechanical -->
+    <div class="material-card border rounded-2xl overflow-hidden hover:shadow-xl transition flex flex-col"
+         data-category="mech" data-title="TNPSC AE Mechanical Engineering Book">
+        <div class="bg-gray-50 p-4">
+            <img src="img/materials/TNPSC Mechanical Engineering Exam Guide.png" alt="TNPSC Mechanical Engineering Exam Guide"
+                 class="w-full h-72 object-contain">
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+            <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-semibold w-max">
+                TNPSC
+            </span>
+            <h3 class="text-xl font-bold mt-4">AE Mechanical</h3>
+            <p class="text-gray-500 mt-3 flex-1">
+                TNPSC Assistant Engineer Mechanical exam guide, syllabus-wise.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <a href="img/materials/Mechanical Engineering sample.pdf" target="_blank" download
+                   class="bg-yellow-500 hover:bg-yellow-600 text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Sample PDF
+                </a>
+                <a href="https://wa.me/919994715354?text=Hi%2C%20I%20want%20the%20TNPSC%20AE%20Mechanical%20book"
+                   target="_blank"
+                   class="border-2 border-yellow-500 text-yellow-600 hover:bg-yellow-500 hover:text-white text-center py-2 rounded-full font-semibold text-sm">
+                    Enquire
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
 
 </div>
 
@@ -1034,7 +876,7 @@ function filterMaterials(){
         const matchCategory = category==="all" || category===cat;
 
         if(matchSearch && matchCategory){
-            card.style.display="block";
+            card.style.display="";
         }else{
             card.style.display="none";
         }
@@ -1097,6 +939,44 @@ document.addEventListener("DOMContentLoaded", function () {
 
     setInterval(nextSlide, 3000);
 });
+</script>
+<script>
+(function () {
+    const btn    = document.getElementById("catBtn");
+    const menu   = document.getElementById("catMenu");
+    const label  = document.getElementById("catLabel");
+    const arrow  = document.getElementById("catArrow");
+    const input  = document.getElementById("materialFilter");
+    const options = menu.querySelectorAll(".cat-option");
+
+    function setOpen(open) {
+        menu.classList.toggle("hidden", !open);
+        arrow.style.transform = open ? "rotate(180deg)" : "rotate(0)";
+    }
+
+    options[0].classList.add("active");
+
+    btn.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
+
+    options.forEach(opt => {
+        opt.addEventListener("click", () => {
+            input.value = opt.dataset.value;
+            label.textContent = opt.textContent;
+            options.forEach(o => o.classList.remove("active"));
+            opt.classList.add("active");
+            setOpen(false);
+            input.dispatchEvent(new Event("change"));   // triggers filterMaterials()
+        });
+    });
+
+    // close when clicking outside or pressing Esc
+    document.addEventListener("click", e => {
+        if (!document.getElementById("catDropdown").contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") setOpen(false);
+    });
+})();
 </script>
  <script src="js/script.js"></script>
 

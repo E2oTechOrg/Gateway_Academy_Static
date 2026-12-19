@@ -676,7 +676,27 @@ font-size:22px;
     height:70px;
 
 }
-
+.cat-option{
+    width:100%;
+    text-align:left;
+    padding:13px 22px;
+    font-size:15px;
+    color:#374151;
+    background:none;
+    border:none;
+    cursor:pointer;
+    transition:.2s;
+}
+.cat-option:hover{
+    background:#FEF3C7;
+    color:#F59E0B;
+}
+.cat-option.active{
+    background:#FEF3C7;
+    color:#F59E0B;
+    font-weight:600;
+}
+html{ scroll-behavior:smooth; }
 /*=====================
         MENU
 ======================*/
@@ -783,7 +803,7 @@ font-size:22px;
     padding:10px 0;
     z-index:1000;
 }
-
+[x-cloak]{ display:none !important; }
 .dropdown-menu>a,
 .submenu>button{
     width:100%;
