@@ -10,21 +10,6 @@
 	<link rel="stylesheet" href="css/skilline.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-	<style>
-		.ev-grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
-		.ev-card{display:flex;flex-direction:column;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;background:#fff}
-		.ev-cover{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 40%}
-		.ev-body{padding:1.25rem;display:flex;flex-direction:column;flex:1;gap:.5rem}
-		.ev-date{color:#b45309;font-weight:600}
-		.ev-title{font-size:1.25rem;font-weight:700;line-height:1.35}
-		.ev-btn{margin-top:auto;align-self:flex-start;background:#f59e0b;color:#111827;font-weight:600;padding:.6rem 1.4rem;border-radius:8px;cursor:pointer}
-		#ev-modal{width:min(1100px,95vw);max-height:92vh;border:0;border-radius:14px;padding:0}
-		#ev-modal::backdrop{background:rgba(17,24,39,.75)}
-		.ev-inner{padding:1.5rem}
-		.ev-photos{display:grid;gap:1rem;margin-top:1.25rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
-		.ev-photos img{width:100%;border-radius:8px}
-		.ev-video iframe{display:block;width:100%;max-width:420px;height:640px;margin:1.25rem auto 0;border:0}
-	</style>
 </head>
 <body class="antialiased">
 	<div id="header-container"></div>
@@ -39,86 +24,9 @@
 	</div>
 </section>
 
-<dialog id="ev-modal" aria-labelledby="m-title">
-	<div class="ev-inner">
-		<form method="dialog" class="text-right"><button class="text-3xl leading-none" aria-label="Close">&times;</button></form>
-		<p id="m-date" class="ev-date"></p>
-		<h3 id="m-title" class="text-3xl font-bold"></h3>
-		<p id="m-text" class="text-gray-600 mt-3 leading-8"></p>
-		<div class="flex flex-wrap gap-3 mt-4">
-			<!-- <a id="m-album" class="ev-btn" target="_blank" rel="noopener">Open full album</a> -->
-			<a id="m-link" class="ev-btn" target="_blank" rel="noopener">View Facebook post</a>
-			<a id="m-reel" class="ev-btn" target="_blank" rel="noopener">Watch on Instagram</a>
-		</div>
-		<div id="m-video" class="ev-video"></div>
-		<div id="m-photos" class="ev-photos"></div>
-	</div>
-</dialog>
-
 <div id="footer-container"></div>
 
-<script>
-// Newest first. To add an event, copy one block.
-const events = [
-	{ date: "November 2026", title: "Felicitation Program: TNPDCL Field Assistant Selections",
-	  text: "Our students selected as Field Assistants in TNPDCL were honoured with mementos.",
-	  photos: ["nov-4","nov-1","nov-3","nov-2"] },
-	{ date: "October 2026", title: "A Grand Welcome: Felicitation of Achievers",
-	  text: "Our students selected as Technical Assistants in TNPDCL were welcomed and honoured.",
-	  photos: ["oct-1","oct-2"] },
-	{ date: "August 2026", title: "Student Award Function: Vivek and Vetrivel",
-	  text: "Award function for our TNPDCL (TNEB) Assistant Engineer achievers.",
-	  photos: ["aug-1"],
-	  reel: "DbAMrtkjwzx" },
-	{ date: "11 June 2026", title: "Student Award Function: Kaviya and Nithya",
-	  text: "Felicitation ceremony for our selected TNPDCL (TNEB) Assistant Engineers.",
-	  photos: ["jun-1","jun-2"],
-	  reel: "DZc1BHCJnXc" },
-	{ date: "27 July 2025", title: "Felicitation: TNPDCL (TNEB) Assistant Engineers 2025",
-	  text: "Felicitation ceremony for our selected candidates in TNPDCL (TNEB) Assistant Engineers 2025.",
-	  link: "https://www.facebook.com/share/1EJJ98KdrB/",
-	  album: "https://photos.app.goo.gl/TepjxRuwVKzMA1US8" },
-	{ date: "13 – 22 June 2025", title: "TNEB Officers Motivation",
-	  text: "Motivation sessions with TNEB officers.",
-	  album: "https://photos.app.goo.gl/xGXMfk2K6vbWPHgV8",
-	  reel: "DcyMDyYDYEe" }
-];
-
-const $ = id => document.getElementById(id);
-const src = name => `img/events/${name}.jpg`;
-
-$("ev-grid").innerHTML = events.map((e, i) => `
-	<article class="ev-card">
-		${e.photos ? `<img class="ev-cover" src="${src(e.photos[0])}" alt="${e.title}" loading="lazy">` : ""}
-		<div class="ev-body">
-			<p class="ev-date">${e.date}</p>
-			<h3 class="ev-title">${e.title}</h3>
-			<p class="text-gray-500">${e.text}</p>
-			<button type="button" class="ev-btn" data-i="${i}">View more</button>
-		</div>
-	</article>`).join("");
-
-$("ev-grid").addEventListener("click", ev => {
-	const btn = ev.target.closest("[data-i]");
-	if (!btn) return;
-	const e = events[btn.dataset.i];
-	$("m-date").textContent = e.date;
-	$("m-title").textContent = e.title;
-	$("m-text").textContent = e.text;
-	const reel = e.reel ? `https://www.instagram.com/reel/${e.reel}/` : "";
-	[["m-link", e.link], ["m-reel", reel]].forEach(([id, url]) => {
-		$(id).style.display = url ? "" : "none";
-		if (url) $(id).href = url;
-	});
-	$("m-video").innerHTML = reel ? `<iframe src="${reel}embed" title="${e.title} video" allowfullscreen></iframe>` : "";
-	$("m-photos").innerHTML = (e.photos || []).map(p => `<img src="${src(p)}" alt="${e.title}">`).join("");
-	$("ev-modal").showModal();
-	$("ev-modal").scrollTop = 0;
-});
-
-$("ev-modal").addEventListener("click", ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
-$("ev-modal").addEventListener("close", () => { $("m-video").innerHTML = ""; });
-</script>
+<script src="js/events.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
