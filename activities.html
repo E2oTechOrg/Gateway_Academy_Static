@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Gateway Academy - Recent Activities</title>
+	<link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
+	<script type="module" src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"></script>
+	<script nomodule src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine-ie11.min.js" defer></script>
+	<link rel="stylesheet" href="css/skilline.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="antialiased">
+	<div id="header-container"></div>
+
+<section class="py-20 bg-white mt-24">
+	<div class="max-w-5xl mx-auto px-6">
+		<h1 class="text-5xl font-bold text-center mb-16">Our Recent Activities</h1>
+		<div id="act-list"></div>
+	</div>
+</section>
+
+<div id="footer-container"></div>
+
+<script src="js/activities.js"></script>
+<script>
+document.getElementById("act-list").innerHTML = activities.map((a, i) => `
+	<article id="activity-${i}" class="act-item">
+		<img src="${a.image}" alt="${a.title}">
+		<h2 class="text-3xl font-bold mt-6">${a.title}</h2>
+		<p class="text-gray-600 mt-4 leading-8">${a.description}</p>
+		<p class="mt-4 font-semibold">${a.label1}: ${a.count1} &nbsp;|&nbsp; ${a.label2}: ${a.count2}</p>
+		<a class="ev-btn mt-5" href="contact.html">Enquire Now</a>
+	</article>`).join("");
+const target = document.getElementById(location.hash.slice(1));
+if (target) window.addEventListener("load", () => target.scrollIntoView());
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>
