@@ -35,10 +35,8 @@
             <a href="index.html">Home</a>
 
             <div class="dropdown"
-     x-data="{ courseOpen:false, t:null }"
-     @mouseenter="clearTimeout(t); courseOpen=true"
-     @mouseleave="t=setTimeout(()=>courseOpen=false,200)"
-     @click.outside="courseOpen=false"
+     x-data="{ courseOpen:false }"
+     @click.away="courseOpen=false"
      @keydown.escape.window="courseOpen=false">
 
     <button type="button" @click="courseOpen=!courseOpen" :aria-expanded="courseOpen">
@@ -55,13 +53,12 @@
 
         <a href="gate.html">GATE</a>
 
-        <div class="submenu" x-data="{ ctseOpen:false }"
-             @mouseenter="ctseOpen=true" @mouseleave="ctseOpen=false">
-            <button type="button" @click="ctseOpen=!ctseOpen">
+        <div class="submenu" x-data="{ ctseOpen:false }" @click.away="ctseOpen=false">
+            <button type="button" @click="ctseOpen=!ctseOpen" :aria-expanded="ctseOpen">
                 TNPSC CTSE <span>›</span>
             </button>
 
-            <div class="submenu-menu" x-show="ctseOpen" x-transition>
+            <div class="submenu-menu" x-show="ctseOpen" x-cloak x-transition>
                 <a href="tnpsc-non-interview.html">Non Interview Post</a>
                 <a href="tnpsc-interview.html">Interview Post</a>
                 <a href="tnpsc-diploma.html">Diploma Level</a>
