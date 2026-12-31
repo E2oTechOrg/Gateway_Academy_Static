@@ -1,8 +1,13 @@
 // Newest first. To add an event, copy one block.
 const events = [
-	{ date: "November 2026", title: "Felicitation Program: TNPDCL Field Assistant Selections",
+		{ date: "November 2026", title: "Felicitation Program: TNPDCL Field Assistant Selections",
 	  text: "Our students selected as Field Assistants in TNPDCL were honoured with mementos.",
-	  photos: ["nov-4","nov-1","nov-3","nov-2"] },
+	  photos: ["nov-4","nov-1","nov-3","nov-2"],
+	  insta: [
+		"https://www.instagram.com/share/GEV6kqn-B",
+		"https://www.instagram.com/share/H6Y8vlPxG",
+		"https://www.instagram.com/share/GQQRXMRnD"
+	  ] },
 	{ date: "October 2026", title: "A Grand Welcome: Felicitation of Achievers",
 	  text: "Our students selected as Technical Assistants in TNPDCL were welcomed and honoured.",
 	  photos: ["oct-1","oct-2"] },
@@ -16,11 +21,13 @@ const events = [
 	  reel: "DZc1BHCJnXc" },
 	{ date: "27 July 2025", title: "Felicitation: TNPDCL (TNEB) Assistant Engineers 2025",
 	  text: "Felicitation ceremony for our selected candidates in TNPDCL (TNEB) Assistant Engineers 2025.",
-	  link: "https://www.facebook.com/share/1EJJ98KdrB/",
-	  album: "https://photos.app.goo.gl/TepjxRuwVKzMA1US8" },
+	  photos: ["felicitation-2025"],
+	  video: "felicitation-2025",
+	  link: "https://www.facebook.com/share/1EJJ98KdrB/" },
 	{ date: "13 – 22 June 2025", title: "TNEB Officers Motivation",
 	  text: "Motivation sessions with TNEB officers.",
-	  album: "https://photos.app.goo.gl/xGXMfk2K6vbWPHgV8",
+	  photos: ["motivation-2025"],
+	  video: "motivation-2025",
 	  reel: "DcyMDyYDYEe" }
 ];
 
@@ -53,7 +60,9 @@ document.body.insertAdjacentHTML("beforeend", `
 			<a id="m-link" class="ev-btn" target="_blank" rel="noopener">View Facebook post</a>
 			<a id="m-reel" class="ev-btn" target="_blank" rel="noopener">Watch on Instagram</a>
 		</div>
+		<div id="m-clip" class="mt-4"></div>
 		<div id="m-video" class="ev-video"></div>
+		<div id="m-insta" class="flex flex-wrap justify-center gap-3 my-4"></div>
 		<div id="m-photos" class="ev-photos"></div>
 	</div>
 </dialog>`);
@@ -72,11 +81,25 @@ evGrid.addEventListener("click", ev => {
 		$m(id).style.display = url ? "" : "none";
 		if (url) $m(id).href = url;
 	});
+	$m("m-clip").innerHTML = e.video
+		? `<video src="img/events/${e.video}.mp4" poster="${evSrc(e.video)}" controls playsinline preload="metadata" style="width:100%;max-height:70vh;border-radius:12px;background:#000"></video>`
+		: "";
 	$m("m-video").innerHTML = reel ? `<iframe src="${reel}embed" title="${e.title} video" allowfullscreen></iframe>` : "";
-	$m("m-photos").innerHTML = (e.photos || []).map(p => `<img src="${evSrc(p)}" alt="${e.title}">`).join("");
+	// Events with a video skip photos, so the thumbnail isn't repeated
+	$m("m-photos").innerHTML = e.video ? "" : (e.photos || []).map(p => `<img src="${evSrc(p)}" alt="${e.title}">`).join("");
+		$m("m-insta").innerHTML = (e.insta || []).map((url, n) => {
+		const id = url.match(/\/(?:reel|p)\/([\w-]+)/)?.[1];
+		return id
+			? `<iframe src="https://www.instagram.com/reel/${id}/embed" title="${e.title} video ${n + 1}" style="width:320px;max-width:100%;height:560px;border:0" allowfullscreen></iframe>`
+			: `<a class="ev-btn" href="${url}" target="_blank" rel="noopener">Watch video ${n + 1} on Instagram</a>`;
+	}).join("");
 	$m("ev-modal").showModal();
 	$m("ev-modal").scrollTop = 0;
 });
 
 $m("ev-modal").addEventListener("click", ev => { if (ev.target === ev.currentTarget) ev.currentTarget.close(); });
-$m("ev-modal").addEventListener("close", () => { $m("m-video").innerHTML = ""; });
+$m("ev-modal").addEventListener("close", () => {
+	$m("m-video").innerHTML = "";
+	$m("m-clip").innerHTML = "";
+	$m("m-insta").innerHTML = "";
+});
